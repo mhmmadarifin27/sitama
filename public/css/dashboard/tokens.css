@@ -1,0 +1,56 @@
+:root {
+    /* Brand Palette - PLN Indonesia Power */
+    --pln-blue: #005b96;
+    --pln-blue-dark: #004370;
+    --pln-cyan: #00a8e8;
+    --pln-dark: #0b1f3a;
+    --pln-sidebar: #08172c;
+    --pln-yellow: #ffd100;
+
+    /* Semantic Colors */
+    --success: #059669;
+    --success-bg: #ecfdf5;
+    --success-border: #a7f3d0;
+    --warning: #d97706;
+    --warning-bg: #fffbeb;
+    --warning-border: #fde68a;
+    --danger: #dc2626;
+    --danger-bg: #fef2f2;
+    --danger-border: #fecaca;
+    --info: #0284c7;
+    --info-bg: #f0f9ff;
+
+    /* Surfaces & Text */
+    --bg-page: #f4f7fb;
+    --surface: #ffffff;
+    --surface-muted: #f8fafc;
+    --text-main: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+    --border-soft: #e2e8f0;
+
+    /* Layout & Radii */
+    --sidebar-width: 268px;
+    --radius-sm: 10px;
+    --radius-md: 14px;
+    --radius-lg: 18px;
+    --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+    --shadow-md: 0 10px 26px rgba(15, 23, 42, 0.07);
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-page);
+    color: var(--text-main);
+    min-height: 100vh;
+    display: flex;
+    -webkit-font-smoothing: antialiased;
+}
