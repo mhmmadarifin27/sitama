@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\Route;
 
 Route::view('/', 'welcome')->name('home');
 
+Route::get('/login', [AuthController::class, 'showUnifiedLogin'])->name('login.unified');
+Route::post('/login', [AuthController::class, 'unifiedLogin'])->name('login.unified.submit');
 Route::get('/login/{role}', [AuthController::class, 'showLogin'])->name('login.show');
 Route::post('/login/{role}', [AuthController::class, 'login'])->name('login.submit');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');

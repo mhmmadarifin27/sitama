@@ -7,6 +7,7 @@ use App\Models\TabelK3;
 use App\Models\TabelSatpamDepan;
 use App\Models\TabelSatpamLobi;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 
 class AuthController extends Controller
@@ -31,6 +32,66 @@ class AuthController extends Controller
         'satpamdepan' => 'dashboard.satpamdepan',
         'satpamlobi' => 'dashboard.satpamlobi',
     ];
+
+    public function showUnifiedLogin()
+    {
+        $currentRole = session('role');
+        if ($currentRole && session()->has('user_id') && array_key_exists($currentRole, self::ROLE_DASHBOARDS)) {
+            return redirect()->route(self::ROLE_DASHBOARDS[$currentRole]);
+        }
+
+        return view('auth.login', [
+            'role' => null,
+            'roleLabel' => 'SITAMA',
+        ]);
+    }
+
+    public function unifiedLogin(Request $request)
+    {
+        $credentials = $request->validate([
+            'username' => ['required', 'string'],
+            'password' => ['required', 'string'],
+        ]);
+
+        $username = trim($credentials['username']);
+        $password = trim($credentials['password']);
+
+        if (Auth::attempt(['username' => $username, 'password' => $password], $request->boolean('remember'))) {
+            $request->session()->regenerate();
+            $user = Auth::user();
+            $role = $user->role ?? 'satpamdepan';
+
+            session([
+                'user_id' => $user->id,
+                'username' => $user->username,
+                'nama' => $user->name,
+                'role' => $role,
+            ]);
+
+            if (array_key_exists($role, self::ROLE_DASHBOARDS)) {
+                return redirect()->intended(route(self::ROLE_DASHBOARDS[$role]));
+            }
+
+            return redirect()->route('home');
+        }
+
+        foreach (self::ROLE_MODELS as $role => $modelClass) {
+            $user = $modelClass::where('Username', $username)->first();
+            if ($user && $this->verifyPassword($password, (string) $user->Password)) {
+                $request->session()->regenerate();
+                session([
+                    'user_id' => $user->Id_User,
+                    'username' => $user->Username,
+                    'nama' => $user->Nama,
+                    'role' => $role,
+                ]);
+
+                return redirect()->intended(route(self::ROLE_DASHBOARDS[$role]));
+            }
+        }
+
+        return back()->with('login_error', true)->withInput(['username' => $username]);
+    }
 
     public function showLogin(string $role)
     {
@@ -80,7 +141,8 @@ class AuthController extends Controller
 
     public function logout(Request $request)
     {
-        $request->session()->flush();
+        Auth::logout();
+        $request->session()->invalidate();
         $request->session()->regenerateToken();
 
         return redirect()->route('home');

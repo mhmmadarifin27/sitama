@@ -4,47 +4,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SITAMA - Dashboard Satpam Lobi</title>
-    <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ asset('css/sitama-dashboard.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
-    <div class="header">
-        <div class="nav-container">
-            <div class="logo-area">
-                <img src="{{ asset('img/pln.png') }}" alt="PLN Indonesia Power" class="logo-image">
+    <header class="dash-header">
+        <div class="dash-nav">
+            <div class="dash-brand">
+                <img src="{{ asset('img/pln.png') }}" alt="PLN Indonesia Power" class="logo-pln">
+                <img src="{{ asset('img/cop.png') }}" alt="Cop Logo" class="logo-cop">
             </div>
-            <div class="cop-atas">
-                <img src="{{ asset('img/cop.png') }}" alt="Cop Logo" class="cop-atas">
-            </div>
-            <div class="header-decoration"></div>
-            <nav class="menu">
+            <div class="dash-user-area">
+                <span class="role-badge"><i class="fas fa-concierge-bell"></i> Satpam Lobi</span>
                 <form method="POST" action="{{ route('logout') }}" style="display:inline;">
                     @csrf
-                    <button type="submit" class="nav-button contact-btn" style="border:none; cursor:pointer;">
+                    <button type="submit" class="btn-logout">
                         <i class="fas fa-sign-out-alt"></i>
                         <span>Logout</span>
                     </button>
                 </form>
-            </nav>
+            </div>
         </div>
-    </div>
+    </header>
 
-    <div class="main-content" style="padding: 32px 24px; max-width: 1100px; margin: 0 auto;">
-        <h2 style="margin-bottom: 8px;">Selamat Datang, {{ $namaUser }}</h2>
-        <p style="margin-bottom: 24px; color: #475569;">Dashboard Satpam Lobi SITAMA - PLN Indonesia Power</p>
+    <main class="dash-main">
+        <section class="dash-hero">
+            <div>
+                <h1>Selamat Datang, {{ $namaUser }}</h1>
+                <p>Dashboard Satpam Lobi SITAMA — PT PLN Indonesia Power UBP Keramasan</p>
+            </div>
+            <div class="dash-hero-tag">
+                <i class="fas fa-building"></i>
+                <span>Pos Keamanan Lobi Utama</span>
+            </div>
+        </section>
 
-        <div class="dashboard-cards" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px;">
-            <a href="{{ route('tamu.status-lobi') }}" class="card" style="padding: 24px; border-radius: 12px; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-decoration: none; color: #0f172a;">
-                <i class="fas fa-user-check" style="font-size: 28px; color: #0284c7; margin-bottom: 10px; display: block;"></i>
-                <strong>Cek Status Tamu Lobi</strong>
+        <section class="dash-grid">
+            <a href="{{ route('lobi.permohonan') }}" class="dash-card">
+                <div class="dash-card-icon"><i class="fas fa-clipboard-check"></i></div>
+                <div class="dash-card-title">Permohonan Kunjungan</div>
+                <p class="dash-card-desc">Konfirmasi kedatangan tamu yang telah disetujui menuju area lobi.</p>
+                <div class="dash-card-footer">Buka Menu <i class="fas fa-arrow-right"></i></div>
             </a>
-            <a href="{{ route('lobi.permohonan') }}" class="card" style="padding: 24px; border-radius: 12px; background: #fff; box-shadow: 0 4px 12px rgba(0,0,0,0.08); text-decoration: none; color: #0f172a;">
-                <i class="fas fa-clipboard-list" style="font-size: 28px; color: #0284c7; margin-bottom: 10px; display: block;"></i>
-                <strong>Permohonan Kunjungan Lobi</strong>
-            </a>
-        </div>
-    </div>
 
-    <script src="{{ asset('js/dashboard.js') }}"></script>
+            <a href="{{ route('tamu.status-lobi') }}" class="dash-card">
+                <div class="dash-card-icon"><i class="fas fa-tasks"></i></div>
+                <div class="dash-card-title">Cek Status Tamu</div>
+                <p class="dash-card-desc">Pantau status tamu yang sedang berada di area lobi gedung.</p>
+                <div class="dash-card-footer">Buka Menu <i class="fas fa-arrow-right"></i></div>
+            </a>
+        </section>
+    </main>
+
+    <footer class="dash-footer">
+        &copy; {{ date('Y') }} SITAMA — PT PLN Indonesia Power UBP Keramasan
+    </footer>
 </body>
 </html>
