@@ -12,16 +12,6 @@
 @endphp
 
 <aside class="dash-sidebar" id="dashSidebar">
-    <div class="sidebar-brand">
-        <div class="sidebar-logo-box">
-            <img src="{{ asset('img/pln.png') }}" alt="PLN">
-        </div>
-        <div>
-            <span class="sidebar-brand-text">SITAMA</span>
-            <span class="sidebar-brand-sub">UBP Keramasan</span>
-        </div>
-    </div>
-
     <nav class="sidebar-nav">
         @if($role === 'admin')
             <div class="sidebar-section-label">Utama</div>

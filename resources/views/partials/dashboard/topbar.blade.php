@@ -19,6 +19,14 @@
         <button type="button" class="btn-menu-toggle" id="menuToggle" aria-label="Buka Menu">
             <i class="fas fa-bars"></i>
         </button>
+
+        <div class="topbar-brand-group">
+            <img src="{{ asset('img/pln.png') }}" alt="PLN Indonesia Power" class="topbar-logo-pln">
+            <img src="{{ asset('img/cop.png') }}" alt="Cop Logo" class="topbar-logo-cop">
+        </div>
+
+        <span class="topbar-divider"></span>
+
         <div>
             <div class="topbar-title">@yield('page_title', 'Dashboard')</div>
             <div class="topbar-subtitle">@yield('page_subtitle', 'PT PLN Indonesia Power UBP Keramasan')</div>

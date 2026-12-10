@@ -4,9 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Dashboard') — SITAMA PLN IP UBP Keramasan</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="{{ asset('css/dashboard/tokens.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard/layout.css') }}">
@@ -17,33 +14,35 @@
 <body>
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
 
-    @include('partials.dashboard.sidebar')
+    @include('partials.dashboard.topbar')
 
-    <div class="dash-wrapper">
-        @include('partials.dashboard.topbar')
+    <div class="dash-body">
+        @include('partials.dashboard.sidebar')
 
-        <main class="dash-main">
-            @if(session('success'))
-                <div class="alert-banner alert-success">
-                    <i class="fas fa-check-circle"></i>
-                    <span>{{ session('success') }}</span>
-                </div>
-            @endif
+        <div class="dash-wrapper">
+            <main class="dash-main">
+                @if(session('success'))
+                    <div class="alert-banner alert-success">
+                        <i class="fas fa-check-circle"></i>
+                        <span>{{ session('success') }}</span>
+                    </div>
+                @endif
 
-            @if($errors->any())
-                <div class="alert-banner alert-danger">
-                    <i class="fas fa-exclamation-triangle"></i>
-                    <span>{{ $errors->first() }}</span>
-                </div>
-            @endif
+                @if($errors->any())
+                    <div class="alert-banner alert-danger">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <span>{{ $errors->first() }}</span>
+                    </div>
+                @endif
 
-            @yield('content')
-        </main>
+                @yield('content')
+            </main>
 
-        <footer class="dash-footer">
-            <span>&copy; {{ date('Y') }} <strong>SITAMA</strong> — PT PLN Indonesia Power UBP Keramasan</span>
-            <span class="footer-version">Sistem Informasi Tamu &amp; Keamanan</span>
-        </footer>
+            <footer class="dash-footer">
+                <span>&copy; {{ date('Y') }} <strong>SITAMA</strong> — PT PLN Indonesia Power UBP Keramasan</span>
+                <span class="footer-version">Sistem Informasi Tamu &amp; Keamanan</span>
+            </footer>
+        </div>
     </div>
 
     <script>
@@ -64,7 +63,6 @@
 
             overlay?.addEventListener('click', closeSidebar);
 
-            // Live clock in topbar
             const clockEl = document.getElementById('liveClock');
             if (clockEl) {
                 const updateClock = () => {
