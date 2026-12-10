@@ -50,5 +50,7 @@ class DatabaseSeeder extends Seeder
                 $account
             );
         }
+
+        $this->call(DummySitamaSeeder::class);
     }
 }
