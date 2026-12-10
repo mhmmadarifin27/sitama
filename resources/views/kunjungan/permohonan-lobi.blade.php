@@ -1,46 +1,70 @@
-@extends('layouts.app')
+@extends('layouts.dashboard')
 
 @section('title', 'Permohonan Kunjungan Lobi')
+@section('page_title', 'Permohonan Kunjungan Lobi')
+@section('page_subtitle', 'Verifikasi dan konfirmasi kedatangan tamu di area lobi utama')
 
 @section('content')
-<div style="font-family: sans-serif; max-width: 1100px; margin: 0 auto; padding: 24px;">
-    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-        <h2 style="margin: 0;">Permohonan Kunjungan Lobi</h2>
-        <a href="{{ route('dashboard.satpamlobi') }}" style="color: #2563eb; text-decoration: none;">&larr; Kembali ke Dashboard</a>
-    </div>
+    <div class="panel-card">
+        <div class="panel-header">
+            <div class="panel-title">
+                <i class="fas fa-clipboard-check"></i> Daftar Permohonan Kunjungan
+            </div>
+            <a href="{{ route('dashboard.satpamlobi') }}" class="btn btn-outline btn-sm">
+                <i class="fas fa-arrow-left"></i> Kembali ke Overview
+            </a>
+        </div>
 
-    <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
-        <thead>
-            <tr style="background: #f1f5f9; text-align: left;">
-                <th style="padding: 10px; border: 1px solid #cbd5e1;">Tanggal</th>
-                <th style="padding: 10px; border: 1px solid #cbd5e1;">Nama Tamu</th>
-                <th style="padding: 10px; border: 1px solid #cbd5e1;">Instansi</th>
-                <th style="padding: 10px; border: 1px solid #cbd5e1;">Status</th>
-                <th style="padding: 10px; border: 1px solid #cbd5e1;">Aksi</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach($kunjungans as $k)
-                <tr>
-                    <td style="padding: 10px; border: 1px solid #cbd5e1;">{{ $k->Tanggal_Kunjungan }}</td>
-                    <td style="padding: 10px; border: 1px solid #cbd5e1;">{{ $k->tamu->Nama ?? '-' }}</td>
-                    <td style="padding: 10px; border: 1px solid #cbd5e1;">{{ $k->tamu->Instansi ?? '-' }}</td>
-                    <td style="padding: 10px; border: 1px solid #cbd5e1;">{{ $k->konfirmasiLobi->Status_Konfirmasi ?? 'Pending' }}</td>
-                    <td style="padding: 10px; border: 1px solid #cbd5e1; display: flex; gap: 6px;">
-                        <form method="POST" action="{{ route('lobi.konfirmasi', ['id' => $k->Id_Kunjungan]) }}">
-                            @csrf
-                            <input type="hidden" name="status" value="Approved">
-                            <button type="submit" style="padding: 6px 10px; background: #16a34a; color: #fff; border: none; border-radius: 4px; cursor: pointer;">Approve</button>
-                        </form>
-                        <form method="POST" action="{{ route('lobi.konfirmasi', ['id' => $k->Id_Kunjungan]) }}">
-                            @csrf
-                            <input type="hidden" name="status" value="Rejected">
-                            <button type="submit" style="padding: 6px 10px; background: #ef4444; color: #fff; border: none; border-radius: 4px; cursor: pointer;">Reject</button>
-                        </form>
-                    </td>
-                </tr>
-            @endforeach
-        </tbody>
-    </table>
-</div>
+        <div class="table-responsive">
+            @if($kunjungans->isEmpty())
+                <div class="empty-state">
+                    <i class="fas fa-inbox"></i>
+                    Belum ada permohonan kunjungan masuk.
+                </div>
+            @else
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Tanggal &amp; Masuk</th>
+                            <th>Nama Tamu</th>
+                            <th>Instansi</th>
+                            <th>Status Lobi</th>
+                            <th>Aksi Konfirmasi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach($kunjungans as $k)
+                            <tr>
+                                <td>
+                                    <span class="td-primary">{{ $k->Tanggal_Kunjungan }}</span>
+                                    <span class="td-sub">{{ $k->Waktu_Masuk ?? '-' }}</span>
+                                </td>
+                                <td class="td-primary">{{ $k->tamu->Nama ?? '-' }}</td>
+                                <td>{{ $k->tamu->Instansi ?? '-' }}</td>
+                                <td>@include('partials.dashboard.status-badge', ['status' => $k->konfirmasiLobi->Status_Konfirmasi ?? null])</td>
+                                <td>
+                                    <div class="action-btn-group">
+                                        <form method="POST" action="{{ route('lobi.konfirmasi', ['id' => $k->Id_Kunjungan]) }}">
+                                            @csrf
+                                            <input type="hidden" name="status" value="Approved">
+                                            <button type="submit" class="btn btn-success btn-sm">
+                                                <i class="fas fa-check"></i> Approve
+                                            </button>
+                                        </form>
+                                        <form method="POST" action="{{ route('lobi.konfirmasi', ['id' => $k->Id_Kunjungan]) }}">
+                                            @csrf
+                                            <input type="hidden" name="status" value="Rejected">
+                                            <button type="submit" class="btn btn-danger btn-sm">
+                                                <i class="fas fa-times"></i> Reject
+                                            </button>
+                                        </form>
+                                    </div>
+                                </td>
+                            </tr>
+                        @endforeach
+                    </tbody>
+                </table>
+            @endif
+        </div>
+    </div>
 @endsection

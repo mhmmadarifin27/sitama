@@ -11,6 +11,7 @@
     <link rel="stylesheet" href="{{ asset('css/dashboard/tokens.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard/layout.css') }}">
     <link rel="stylesheet" href="{{ asset('css/dashboard/components.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/dashboard/forms.css') }}">
     @stack('styles')
 </head>
 <body>
